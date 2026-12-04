@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182b45">
+  <title>Prova Online | Portal do estudante</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">✓</span> Prova<span>Online</span></div>
+    <a id="admin-link" class="portal-link" href="admin" hidden>Administração</a>
+  </div></header>
+  <main class="shell layout">
+    <aside class="intro">
+      <p class="eyebrow">PORTAL DO ESTUDANTE</p>
+      <h1>A tua prova<br>começa aqui.</h1>
+      <p>Escolhe o teu curso e a tua classe para consultar o horário e iniciar a avaliação.</p>
+      <dl class="facts"><div><dt>60</dt><dd>perguntas</dd></div><div><dt>30</dt><dd>minutos no total</dd></div><div><dt>30</dt><dd>segundos por pergunta</dd></div></dl>
+      <p class="notice"><strong>Mantém esta janela aberta.</strong> Mudar de aba ou sair da janela durante a prova encerra a tentativa e calcula a nota.</p>
+    </aside>
+    <div class="workspace">
+      <section id="entry" class="card" aria-labelledby="entry-title">
+        <p class="eyebrow">ACESSO À AVALIAÇÃO</p>
+        <h2 id="entry-title">Identificação</h2>
+        <form id="entry-form">
+          <label>Nome completo<input id="name" autocomplete="name" maxlength="120" placeholder="Escreve o teu nome completo" required></label>
+          <div class="fields">
+            <label>Curso<select id="course" required></select></label>
+            <label>Classe<select id="class" required></select></label>
+          </div>
+          <div id="schedule" class="schedule" role="status"></div>
+          <p id="entry-message" class="schedule" role="status" hidden></p>
+          <button id="start" class="primary" disabled>Iniciar prova</button>
+        </form>
+      </section>
+      <section id="exam" class="card" aria-labelledby="question-title" hidden>
+        <p id="exam-label" class="eyebrow"></p>
+        <div class="clocks">
+          <div><span>Pergunta</span><strong id="question-clock"></strong></div>
+          <div><span>Tempo total</span><strong id="exam-clock"></strong></div>
+        </div>
+        <progress id="progress" max="60" value="1" aria-label="Progresso da prova"></progress>
+        <h2 id="question-title" tabindex="-1"></h2>
+        <form id="answer-form">
+          <div id="answers" role="group" aria-labelledby="question-title"></div>
+          <button id="next" class="primary" disabled>Confirmar resposta</button>
+        </form>
+      </section>
+      <section id="result" class="card" aria-labelledby="result-title" hidden>
+        <p class="eyebrow">RESULTADO</p>
+        <h2 id="result-title" tabindex="-1">Prova encerrada</h2>
+        <p class="student-details"><strong id="student-name"></strong><span id="student"></span></p>
+        <div class="score"><strong id="grade"></strong><span> / 20 valores</span></div>
+        <p id="reason" class="schedule"></p>
+        <dl id="breakdown" class="facts"></dl>
+        <p id="save-status" role="status"></p>
+        <button id="retry-save" class="primary" type="button" hidden>Tentar guardar novamente</button>
+        <button id="export-results" class="primary" type="button" hidden>Descarregar resultados em JSON</button>
+        <button id="back" class="primary" type="button">Voltar ao portal</button>
+      </section>
+    </div>
+  </main>
+  <footer class="shell">Desenvolvido por <strong>Eng. Felisbero Rodrigues</strong></footer>
+</body>
+</html>
